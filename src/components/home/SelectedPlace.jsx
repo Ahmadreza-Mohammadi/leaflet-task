@@ -13,6 +13,11 @@ import { getTypeInPersian, getTypeColor } from "../../utils/LocationTypes";
 import { useTheme } from "@mui/material";
 
 function SelectedPlace({ selectedPlace, setSelectedPlace }) {
+  // Validate required function prop
+  if (typeof setSelectedPlace !== "function") {
+    throw new Error("SelectedPlace component requires setSelectedPlace prop");
+  }
+
   const theme = useTheme();
 
   return (

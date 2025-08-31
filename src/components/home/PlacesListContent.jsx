@@ -17,11 +17,28 @@ import { getTypeColor, getTypeInPersian } from "../../utils/LocationTypes";
 function PlacesListContent({
   filteredPlaces = [],
   selectedPlace = null,
-  setSelectedPlace = () => {},
-  setSelectedCenter = () => {},
+  setSelectedPlace,
+  setSelectedCenter,
   isMobile = false,
-  setMobileDrawerOpen = () => {},
+  setMobileDrawerOpen,
 }) {
+  // Validate required function props
+  if (typeof setSelectedPlace !== "function") {
+    throw new Error(
+      "PlacesListContent component requires setSelectedPlace prop"
+    );
+  }
+  if (typeof setSelectedCenter !== "function") {
+    throw new Error(
+      "PlacesListContent component requires setSelectedCenter prop"
+    );
+  }
+  if (typeof setMobileDrawerOpen !== "function") {
+    throw new Error(
+      "PlacesListContent component requires setMobileDrawerOpen prop"
+    );
+  }
+
   const theme = useTheme();
 
   return (
@@ -44,7 +61,7 @@ function PlacesListContent({
             fontSize: { xs: "1rem", md: "1.25rem" },
           }}
         >
-          مکان های درون محدوده 
+          مکان های درون محدوده
         </Typography>
         <Box sx={{ display: "flex", gap: 1 }}>
           <Tooltip title="Close list">

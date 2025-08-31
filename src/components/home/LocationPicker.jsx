@@ -7,6 +7,11 @@ import { digitsEnToFa } from "../../utils/helper";
 
 // Component for selecting a location on the map and displaying coordinates with radius
 export default function LocationPicker({ onSelect }) {
+  // Validate required function prop
+  if (typeof onSelect !== "function") {
+    throw new Error("LocationPicker component requires onSelect prop");
+  }
+
   const [position, setPosition] = useState(null);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
@@ -16,7 +21,7 @@ export default function LocationPicker({ onSelect }) {
     click(e) {
       const pos = [e.latlng.lat, e.latlng.lng];
       setPosition(pos);
-      onSelect?.(pos);
+      onSelect(pos);
     },
   });
 

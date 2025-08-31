@@ -3,13 +3,16 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import ListIcon from "@mui/icons-material/List";
 import { digitsEnToFa } from "../../utils/helper";
 
-// Header component displaying map title, filtered places count, and mobile drawer toggle
 function Header({
   filteredPlacesCount = 0,
   isMobile = false,
   selectedCenter = null,
-  onToggleMobileDrawer = () => {},
+  onToggleMobileDrawer
 }) {
+  if (!onToggleMobileDrawer) {
+    throw new Error("Header component requires onToggleMobileDrawer prop");
+  }
+
   return (
     <Box
       sx={{

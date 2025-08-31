@@ -26,6 +26,14 @@ export default function MapView({
   setMobileDrawerOpen,
   filteredPlaces,
 }) {
+  // Validate required function props
+  if (typeof setSelectedCenter !== "function") {
+    throw new Error("MapView component requires setSelectedCenter prop");
+  }
+  if (typeof setMobileDrawerOpen !== "function") {
+    throw new Error("MapView component requires setMobileDrawerOpen prop");
+  }
+
   const [selectedPlace, setSelectedPlace] = useState(null);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
