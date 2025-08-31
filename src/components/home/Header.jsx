@@ -1,4 +1,3 @@
-import React from "react";
 import { Box, Typography, IconButton, Tooltip } from "@mui/material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import ListIcon from "@mui/icons-material/List";

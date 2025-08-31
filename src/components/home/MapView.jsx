@@ -6,13 +6,10 @@ import {
   Typography,
   Box,
   Chip,
-  IconButton,
-  Tooltip,
   useTheme,
   useMediaQuery,
   Drawer,
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
 import { useState } from "react";
 import LocationPicker from "./LocationPicker";
 import UserLocation from "./UserLocation";
