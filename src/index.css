@@ -1,0 +1,426 @@
+/* RTL Support and Base Styles */
+* {
+  direction: rtl;
+  text-align: right;
+}
+
+body {
+  font-family: "Vazirmatn", "Roboto", "Arial", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+/* MUI Location Icon Styles */
+.mui-location-icon {
+  transition: transform 0.2s ease-in-out;
+}
+
+.mui-location-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Custom marker styles */
+.leaflet-marker-icon.mui-location-icon {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* SVG icon specific styles */
+.mui-location-icon.svg-icon {
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
+}
+
+/* Animation for location icon */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.mui-location-icon.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Hover effect for SVG icon */
+.mui-location-icon.svg-icon:hover {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+/* Enhanced Card Animations */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card entrance animations */
+.card-slide-left {
+  animation: slideInFromLeft 0.4s ease-out;
+}
+
+.card-slide-right {
+  animation: slideInFromRight 0.4s ease-out;
+}
+
+.card-fade-up {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.card-slide-bottom {
+  animation: slideInFromBottom 0.4s ease-out;
+}
+
+/* Enhanced Popup Styles */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.leaflet-popup-content {
+  margin: 16px !important;
+  font-family: "Vazirmatn", "Roboto", "Arial", sans-serif !important;
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .leaflet-popup-content-wrapper {
+    border-radius: 8px !important;
+  }
+
+  .leaflet-popup-content {
+    margin: 12px !important;
+  }
+
+  .card-slide-left,
+  .card-slide-right {
+    animation: slideInFromBottom 0.4s ease-out;
+  }
+}
+
+/* Smooth scrolling for card lists */
+.card-list-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+.card-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.card-list-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card-list-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.card-list-container::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Enhanced focus states for accessibility */
+.MuiCard-root:focus-within {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+.MuiIconButton-root:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+/* Mobile touch improvements */
+@media (max-width: 768px) {
+  .MuiCard-root {
+    touch-action: manipulation;
+  }
+
+  .MuiIconButton-root {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .MuiChip-root {
+    touch-action: manipulation;
+  }
+}
+
+/* Loading states */
+.loading-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Mobile drawer improvements */
+.MuiDrawer-paper {
+  border-radius: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .MuiDrawer-paper {
+    width: 100% !important;
+  }
+}
+
+/* Map container responsive fixes */
+.leaflet-container {
+  touch-action: manipulation;
+}
+
+/* Prevent zoom on double tap for mobile */
+@media (max-width: 768px) {
+  * {
+    touch-action: manipulation;
+  }
+
+  .leaflet-container {
+    touch-action: pan-x pan-y;
+  }
+}
+
+/* Better mobile typography */
+@media (max-width: 768px) {
+  .MuiTypography-h6 {
+    font-size: 1rem !important;
+  }
+
+  .MuiTypography-subtitle1 {
+    font-size: 0.9rem !important;
+  }
+
+  .MuiTypography-body2 {
+    font-size: 0.85rem !important;
+  }
+}
+
+/* Improved mobile spacing */
+@media (max-width: 768px) {
+  .MuiCardContent-root {
+    padding: 16px !important;
+  }
+
+  .MuiBox-root {
+    gap: 8px !important;
+  }
+}
+
+/* Mobile-friendly shadows */
+@media (max-width: 768px) {
+  .MuiCard-root {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .MuiCard-root:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  }
+}
+
+/* Material UI Marker Styles */
+.material-ui-marker {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+}
+
+.material-ui-marker:hover {
+  transform: scale(1.1);
+  filter: brightness(1.1) drop-shadow(0 4px 16px rgba(0, 0, 0, 0.3));
+}
+
+.material-ui-marker:active {
+  transform: scale(0.95);
+}
+
+/* Responsive marker sizes */
+@media (max-width: 768px) {
+  .material-ui-marker {
+    transform: scale(0.9);
+  }
+
+  .material-ui-marker:hover {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .material-ui-marker {
+    transform: scale(0.8);
+  }
+
+  .material-ui-marker:hover {
+    transform: scale(0.9);
+  }
+}
+
+/* Marker animation for new markers */
+@keyframes markerAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.5) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.material-ui-marker {
+  animation: markerAppear 0.5s ease-out;
+}
+
+/* Marker pulse effect for selected markers */
+@keyframes markerPulse {
+  0% {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5),
+      0 0 0 4px rgba(255, 255, 255, 0.3);
+  }
+  100% {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.material-ui-marker.selected {
+  animation: markerPulse 2s infinite;
+}
+
+/* RTL support for marker tooltips */
+.leaflet-popup-content {
+  direction: rtl;
+  text-align: right;
+  font-family: "Vazirmatn", "Roboto", "Arial", sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Enhanced user location marker */
+.mui-location-icon {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  animation: userLocationPulse 3s infinite;
+}
+
+@keyframes userLocationPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Marker clustering support */
+.marker-cluster {
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #1976d2;
+  border-radius: 50%;
+  color: #1976d2;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .material-ui-marker {
+    border: 4px solid #000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .material-ui-marker {
+    animation: none;
+    transition: none;
+  }
+
+  .material-ui-marker:hover {
+    transform: none;
+  }
+}
