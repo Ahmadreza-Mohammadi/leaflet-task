@@ -22,23 +22,6 @@ function PlacesListContent({
   isMobile = false,
   setMobileDrawerOpen,
 }) {
-  // Validate required function props
-  if (typeof setSelectedPlace !== "function") {
-    throw new Error(
-      "PlacesListContent component requires setSelectedPlace prop"
-    );
-  }
-  if (typeof setSelectedCenter !== "function") {
-    throw new Error(
-      "PlacesListContent component requires setSelectedCenter prop"
-    );
-  }
-  if (typeof setMobileDrawerOpen !== "function") {
-    throw new Error(
-      "PlacesListContent component requires setMobileDrawerOpen prop"
-    );
-  }
-
   const theme = useTheme();
 
   return (

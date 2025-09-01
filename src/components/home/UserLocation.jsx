@@ -79,7 +79,7 @@ function UserLocation() {
           }}
         >
           <Popup>
-            <div style={{ textAlign: "center", direction: "rtl" }}>
+            <div className="user-location-popup">
               <strong>موقعیت شما</strong>
               <br />
               <small>Lat: {position[0].toFixed(6)}</small>
@@ -89,31 +89,7 @@ function UserLocation() {
           </Popup>
         </Marker>
       )}
-      {errorMsg && (
-        <div
-          style={{
-            position: "absolute",
-            top: "10px",
-            left: "10px",
-            right: "10px",
-            background: "rgba(255,0,0,0.8)",
-            color: "white",
-            padding: "8px 12px",
-            borderRadius: "8px",
-            zIndex: 1000,
-            fontSize: "14px",
-            fontWeight: "500",
-            textAlign: "center",
-            boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
-            backdropFilter: "blur(10px)",
-            border: "1px solid rgba(255,255,255,0.2)",
-            maxWidth: "calc(100vw - 20px)",
-            wordBreak: "break-word",
-          }}
-        >
-          {errorMsg}
-        </div>
-      )}
+      {errorMsg && <div className="error-message">{errorMsg}</div>}
     </>
   );
 }

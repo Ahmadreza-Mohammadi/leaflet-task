@@ -13,6 +13,52 @@ body {
   overflow-x: hidden;
 }
 
+/* Home page layout styles */
+.home-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Map container styles */
+.map-container {
+  height: calc(100% - 24px);
+  width: 100%;
+  z-index: 1;
+}
+
+/* User location popup styles */
+.user-location-popup {
+  text-align: center;
+  direction: rtl;
+}
+
+/* Error message styles */
+.error-message {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  background: rgba(255, 0, 0, 0.8);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  z-index: 1000;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: calc(100vw - 20px);
+  word-break: break-word;
+}
+
 /* Mobile-first responsive design */
 @media (max-width: 768px) {
   body {

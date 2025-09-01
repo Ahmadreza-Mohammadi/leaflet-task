@@ -12,7 +12,7 @@ function Home() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-// Filter places based on the selected center
+  // Filter places based on the selected center
   const filteredPlaces = useMemo(() => {
     if (!selectedCenter) return [];
     return mockPlaces.filter((place) => {
@@ -24,14 +24,14 @@ function Home() {
   }, [selectedCenter]);
 
   return (
-    <div style={{ height: "100vh", display: "flex", flexDirection: "column" }}>
+    <div className="home-container">
       <Header
         filteredPlacesCount={filteredPlaces.length}
         isMobile={isMobile}
         selectedCenter={selectedCenter}
         onToggleMobileDrawer={() => setMobileDrawerOpen(true)}
       />
-      <div style={{ flex: 1, overflow: "hidden" }}>
+      <div className="home-content">
         <MapView
           selectedCenter={selectedCenter}
           setSelectedCenter={setSelectedCenter}

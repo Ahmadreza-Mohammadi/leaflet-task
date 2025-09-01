@@ -7,12 +7,8 @@ function Header({
   filteredPlacesCount = 0,
   isMobile = false,
   selectedCenter = null,
-  onToggleMobileDrawer
+  onToggleMobileDrawer,
 }) {
-  if (!onToggleMobileDrawer) {
-    throw new Error("Header component requires onToggleMobileDrawer prop");
-  }
-
   return (
     <Box
       sx={{

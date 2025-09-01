@@ -17,6 +17,7 @@ import PlacesListContent from "./PlacesListContent";
 import { getMarkerIconByType, getMarkerInfo } from "../../utils/markerIcons";
 import { getTypeColor, getTypeInPersian } from "../../utils/LocationTypes";
 import SelectedPlace from "./SelectedPlace";
+import { MAP_CONFIG } from "../constants/Const";
 
 // Main map view component handling map display, markers, and place details
 export default function MapView({
@@ -26,14 +27,6 @@ export default function MapView({
   setMobileDrawerOpen,
   filteredPlaces,
 }) {
-  // Validate required function props
-  if (typeof setSelectedCenter !== "function") {
-    throw new Error("MapView component requires setSelectedCenter prop");
-  }
-  if (typeof setMobileDrawerOpen !== "function") {
-    throw new Error("MapView component requires setMobileDrawerOpen prop");
-  }
-
   const [selectedPlace, setSelectedPlace] = useState(null);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
@@ -120,17 +113,13 @@ export default function MapView({
         )}
 
         <MapContainer
-          center={[35.6892, 51.389]}
-          zoom={13}
-          style={{
-            height: "calc(100% - 24px)",
-            width: "100%",
-            zIndex: 1,
-          }}
+          center={MAP_CONFIG.DEFAULT_CENTER}
+          zoom={MAP_CONFIG.DEFAULT_ZOOM}
+          className="map-container"
         >
           <TileLayer
-            attribution='&copy; <a href="http://osm.org/copyright">OSM</a>'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution={MAP_CONFIG.TILE_LAYER_ATTRIBUTION}
+            url={MAP_CONFIG.TILE_LAYER_URL}
           />
 
           <UserLocation />
